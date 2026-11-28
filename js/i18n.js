@@ -100,7 +100,28 @@ window.portfolioI18n = (() => {
       'repos.hint.rate': 'GitHub limits how often a page can ask without signing in. Try again later.',
       'repos.hint.rateAt': 'GitHub limits how often a page can ask without signing in. It will answer again {time}.',
       'repos.hint.missing': 'You can still find me through the GitHub link below.',
-      'repos.hint.failed': 'Press “Try again”, or use the GitHub link below.'
+      'repos.hint.failed': 'Press “Try again”, or use the GitHub link below.',
+      'palette.group.go': 'Go to',
+      'palette.group.do': 'Action',
+      'palette.cmd.home': 'Go to the top',
+      'palette.cmd.about': 'Go to About me',
+      'palette.cmd.work': 'Go to Selected work',
+      'palette.cmd.github': 'Go to my live GitHub list',
+      'palette.cmd.toolkit': 'Go to the Toolkit',
+      'palette.cmd.curiosity': 'Go to Something new to learn',
+      'palette.cmd.contact': 'Go to Contact',
+      'palette.cmd.langAr': 'Switch to Arabic',
+      'palette.cmd.langEn': 'Switch to English',
+      'palette.cmd.gallery': 'Open the Mizanyti screenshots',
+      'palette.cmd.fact': 'Show me another Wikipedia article',
+      'palette.cmd.profile': 'Open my GitHub profile',
+      'palette.cmd.source': 'View this site’s source code',
+      'palette.cmd.recruiter': 'Show the recruiter path',
+      'palette.cmd.student': 'Show the fellow-student path',
+      'palette.cmd.curious': 'Show the just-curious path',
+      'palette.empty': 'No command matches “{query}”.',
+      'palette.emptyHint': 'Try “theme”, “github” or “contact”.',
+      'palette.count': '{count} commands available'
     },
     ar: {
       'page.title': 'خالد العنزي — فضولي يخلّيني أجرّب.',
@@ -360,14 +381,44 @@ window.portfolioI18n = (() => {
       'repos.hint.rate': 'GitHub يحدّ عدد الطلبات بدون تسجيل دخول. جرّب بعدين.',
       'repos.hint.rateAt': 'GitHub يحدّ عدد الطلبات بدون تسجيل دخول. يرجع يرد {time}.',
       'repos.hint.missing': 'تقدر تلقاني من رابط GitHub اللي تحت.',
-      'repos.hint.failed': 'اضغط «حاول مرة ثانية»، أو استخدم رابط GitHub اللي تحت.'
+      'repos.hint.failed': 'اضغط «حاول مرة ثانية»، أو استخدم رابط GitHub اللي تحت.',
+      'palette.open': 'افتح قائمة الأوامر',
+      'palette.label': 'قائمة الأوامر',
+      'palette.inputLabel': 'اكتب أمر أو اسم قسم',
+      'palette.placeholder': 'اكتب أمر أو دوّر…',
+      'palette.listLabel': 'الأوامر',
+      'palette.hint': '↑ ↓ للتنقّل · Enter للتنفيذ · Esc للإغلاق',
+      'palette.mobile': 'قائمة الأوامر',
+      'palette.group.go': 'روح إلى',
+      'palette.group.do': 'أمر',
+      'palette.cmd.home': 'روح لبداية الصفحة',
+      'palette.cmd.about': 'روح لقسم عنّي',
+      'palette.cmd.work': 'روح لشغلي',
+      'palette.cmd.github': 'روح لمستودعاتي على GitHub',
+      'palette.cmd.toolkit': 'روح لأدواتي',
+      'palette.cmd.curiosity': 'روح لشي جديد تتعلّمه',
+      'palette.cmd.contact': 'روح لقسم التواصل',
+      'palette.cmd.langAr': 'حوّل للعربي',
+      'palette.cmd.langEn': 'حوّل للإنجليزي',
+      'palette.cmd.gallery': 'افتح صور ميزانيتي',
+      'palette.cmd.fact': 'عطني مقالة ويكيبيديا ثانية',
+      'palette.cmd.profile': 'افتح حسابي على GitHub',
+      'palette.cmd.source': 'شوف الكود المصدري للموقع',
+      'palette.cmd.recruiter': 'وريني مسار مسؤول التوظيف',
+      'palette.cmd.student': 'وريني مسار الطالب',
+      'palette.cmd.curious': 'وريني مسار الفضولي',
+      'palette.empty': 'ما لقيت أمر يطابق «{query}».',
+      'palette.emptyHint': 'جرّب «ثيم» أو «github» أو «تواصل».',
+      'palette.count': 'الأوامر المتاحة: {count}'
     }
   };
   const bindings = [];
   let language = 'en';
 
-  function t(key, values = {}) {
-    const message = messages[language][key] ?? messages.en[key] ?? key;
+  // The optional third argument reads a message in another language (the command palette
+  // searches the English label too, so English words work while the page is in Arabic).
+  function t(key, values = {}, lang = language) {
+    const message = messages[lang][key] ?? messages.en[key] ?? key;
     return message.replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
   }
 
