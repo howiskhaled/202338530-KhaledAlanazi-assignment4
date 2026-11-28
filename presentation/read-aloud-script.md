@@ -1,6 +1,6 @@
 # Read-aloud script (for recording your own voice)
 
-Plain wording, ready to read. The video is **5:20**. Record **one audio file per part** (the 20 parts below), so each one can be placed exactly where it belongs. **"Max"** is the longest the part can be without changing the video. If a part runs longer, tell me and I will stretch that slide.
+Plain wording, ready to read. The video is **5:20**. Record **one audio file per part** (the 19 parts below), so each one can be placed exactly where it belongs. **"Max"** is the longest the part can be without changing the video. If a part runs longer, tell me and I will stretch that slide.
 
 **Tips**
 - Quiet room, phone about a hand's width from your mouth, one take per part. Pause for a breath before and after each part.
