@@ -103,6 +103,45 @@ function initScrollReveal() {
   });
 }
 
+// A thin bar at the top of the page shows how far down the visitor has read.
+function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress');
+  let scheduled = false;
+  const update = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.setProperty('--progress', scrollable > 0 ? Math.min(1, window.scrollY / scrollable).toFixed(4) : '0');
+    scheduled = false;
+  };
+  const schedule = () => {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  update();
+}
+
+// Marks the desktop link of the section in the middle of the screen with aria-current.
+function initScrollSpy() {
+  if (!('IntersectionObserver' in window)) return;
+  const links = [...document.querySelectorAll('.desktop-nav a[href^="#"]')];
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      links.forEach((link) => {
+        if (link.getAttribute('href') !== `#${entry.target.id}`) return;
+        if (entry.isIntersecting) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((link) => {
+    const section = document.querySelector(link.getAttribute('href'));
+    if (section) observer.observe(section);
+  });
+}
+
 function syncScrollLock() {
   document.body.classList.toggle('no-scroll', Boolean(document.querySelector('dialog[open]')));
 }
@@ -658,6 +697,8 @@ function initContactForm() {
 initThemeToggle();
 initGreeting();
 initHeader();
+initScrollProgress();
+initScrollSpy();
 initMotion();
 initMobileMenu();
 initGallery();
