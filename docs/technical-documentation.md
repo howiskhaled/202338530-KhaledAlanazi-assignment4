@@ -4,17 +4,40 @@
 
 A static, single-page portfolio built with HTML, CSS and vanilla JavaScript. There is no framework, build step, backend or analytics. Open `index.html` directly or serve the project with a local HTTP server.
 
-Assignment 3 builds on the Assignment 2 site (which built on Assignment 1). The new work is described in [What is new in Assignment 3](#what-is-new-in-assignment-3). The Assignment 2 features are documented after it and still work the same way.
+This is the final version of the portfolio (Assignment 4). It builds on Assignment 3, which built on Assignment 2 and Assignment 1. The newest work is described in [What is new in Assignment 4](#what-is-new-in-assignment-4); the earlier assignments' features are documented after it and still work the same way. A guide for visitors is in [`user-guide.md`](user-guide.md).
+
+## Architecture at a glance
+
+```
+ index.html                          one page, native <dialog>s, data-i18n attributes
+    │  loads, in this order (all `defer`):
+    ▼
+ i18n.js ──▶ state.js ──▶ script.js ──▶ visitor.js ──▶ github.js ──▶ palette.js
+ language    shared       shared names   visitor       GitHub       command
+ + dates     store        + core         panel         list         palette
+             (get/set/    features
+              subscribe)
+
+ • Features talk through three things only: the `languagechange` event (text),
+   the store's `subscribe()` (visitor choices) and the controls already on the page.
+ • Network: GitHub API and Wikipedia API, both read-only and only when needed.
+ • Storage: localStorage (preferences, cached data) and sessionStorage (visit count).
+ • No build step, framework, backend, API key or analytics.
+```
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Semantic page structure, project content, the visitor panel, the GitHub list, the form and native dialogs |
 | `css/styles.css` | Design tokens, responsive layouts, theme, motion and focus styles |
 | `js/i18n.js` | English/Arabic translations, the language switcher, and number, date and time formatting |
-| `js/state.js` | **New.** The shared store for visitor preferences (`window.portfolioState`) |
+| `js/state.js` | The shared store for visitor preferences (`window.portfolioState`) |
 | `js/script.js` | Shared helpers, navigation, theme, motion, greeting, gallery, toolkit explorer, Wikipedia feature and contact form |
-| `js/visitor.js` | **New.** Visitor panel: saved name, path by visitor type, visit timer and counter |
-| `js/github.js` | **New.** Live GitHub repositories: fetch, cache, group, filter and sort |
+| `js/visitor.js` | Visitor panel: saved name, path by visitor type, visit timer and counter |
+| `js/github.js` | Live GitHub repositories: fetch, cache, group, filter and sort |
+| `js/palette.js` | **New (Assignment 4).** The command palette opened with Ctrl/⌘ + K or `/` |
+| `404.html` | **New.** Friendly bilingual page that GitHub Pages serves for an address that does not exist |
+| `robots.txt`, `sitemap.xml` | **New.** Tell search engines what to index |
+| `assets/images/og-image.jpg` | **New.** 1200 × 630 preview picture used when the link is shared |
 | `assets/images/*.webp` | Profile photo and Mizanyti screenshots in WebP, plus 240 px versions for the phone collage |
 | `assets/images/liquid-light.svg` | Original vector atmosphere with displaced gradients and soft flowing folds |
 | `assets/fonts/Inter-Latin.woff2` | Inter variable font, subset to Latin characters, with its SIL Open Font License in `OFL.txt` |
@@ -28,6 +51,7 @@ All scripts use `defer`, so they run in this order after the HTML is parsed and 
 2. `state.js` defines `window.portfolioState`.
 3. `script.js` sets up the shared names `i18n`, `store`, `motionPreference`, `playEntrance()` and `trustedUrl()`, then starts the Assignment 1 and 2 features.
 4. `visitor.js` and `github.js` each start their own feature and reuse the shared names from `script.js`.
+5. `palette.js` starts last, because its commands click controls created by the other features and it reuses `goToSection()`, `syncScrollLock()` and `GITHUB_USER`.
 
 The site uses classic scripts instead of ES modules on purpose: modules do not load from `file://`, and the README promises that double-clicking `index.html` works.
 
@@ -41,13 +65,14 @@ The default theme is light. A saved dark preference is respected on subsequent v
 
 ## Page structure
 
+0. A thin **reading-progress bar** fixed at the top of the window (`#scroll-progress`).
 1. `#home`: atmospheric hero, display headline, scroll cue and motion toggle.
 2. `#about`: introduction, time-based greeting, original profile photo and the **visitor panel** (`#visitor`).
 3. `#projects`: Mizanyti screenshot composition, portfolio preview and the **live GitHub list** (`#github`).
 4. `#skills`: the toolkit, with a live search box, category chips and four editorial rows of tools.
 5. `#curiosity`: a random Wikipedia article loaded from a public API.
 6. `#contact`: GitHub link, local demo form and footer.
-7. `#mobile-menu` and `#gallery`: native modal dialogs.
+7. `#mobile-menu`, `#palette` and `#gallery`: native modal dialogs.
 
 ## Behavior
 
@@ -60,6 +85,10 @@ The default theme is light. A saved dark preference is respected on subsequent v
 | `initScrollReveal()` | Reveals content as it enters the viewport. Keyboard focus also reveals its parent immediately. |
 | `initMobileMenu()` | Opens/closes the navigation dialog, updates expanded state and moves focus to the chosen section. Closes on a desktop resize. |
 | `initGallery()` | Displays seven original screenshots with captions, wrapping navigation, arrow keys, horizontal swipe and next-image preloading. |
+| `goToSection()` | Scrolls to a section, moves keyboard focus to it and updates the address. Shared by the mobile menu and the command palette. |
+| `initScrollProgress()` | Sets the width of the reading-progress bar from the scroll position, once per animation frame. |
+| `initScrollSpy()` | Marks the desktop link of the section in the middle of the screen with `aria-current="true"`, using an `IntersectionObserver`. |
+| `initCommandPalette()` *(palette.js)* | Builds and runs the command palette. |
 | `initToolkit()` | Filters the toolkit while typing and by category, updates the count, shows the empty state. |
 | `initCuriosity()` | Loads, shows, saves and restores a random Wikipedia article, with loading and error states. |
 | `playEntrance()` | Replays the entrance animation on an element each time it becomes visible again. |
@@ -67,6 +96,105 @@ The default theme is light. A saved dark preference is respected on subsequent v
 | `initContactForm()` | Validates fields, suggests email typo fixes, counts ready fields, focuses the first invalid field and displays a topic-specific local-preview confirmation. Retains the visitor's draft. |
 | `initVisitor()` *(visitor.js)* | Starts the name form, the visitor-type path, the visit timer and the "Forget everything" button. |
 | `initGitHubProjects()` *(github.js)* | Loads, caches and shows the GitHub repositories, with filter, sort, loading, error and empty states. |
+
+## What is new in Assignment 4
+
+Assignment 4 turns the portfolio into a finished product: one new feature that is unique to this site, professional touches that real sites have (share previews, security policy, 404 page, reading progress), measured quality, and a presentation.
+
+| Requirement | Where it is met |
+| --- | --- |
+| Complete, deployed application | GitHub Pages, see the README |
+| Professional quality | Lighthouse 100/100/100/100 on mobile and desktop; Content-Security-Policy; error handling on every network feature; a 404 page; share metadata |
+| Innovation | The command palette (`js/palette.js`) |
+| Testing across browsers and devices | 55-check feature test in Chrome and WebKit at desktop and phone size (see *Verification*) |
+| Presentation | `presentation/slides.pdf`, `presentation/demo-video.mp4`, `presentation/script.md` |
+
+### Command palette (`js/palette.js`)
+
+Press **Ctrl + K** (⌘ K on a Mac) or **/** anywhere on the page, or use the search button in the header (the *Command menu* button in the mobile menu on phones). A panel opens where typing filters 17 commands and **Enter** runs the highlighted one.
+
+| Kind | Commands |
+| --- | --- |
+| Go to | the top, About me, Selected work, my live GitHub list, the Toolkit, Something new to learn, Contact |
+| Action | switch theme, switch language, pause or play motion, open the Mizanyti screenshots, show another Wikipedia article, open my GitHub profile, view this site's source code, show the recruiter / fellow-student / just-curious path |
+
+**How a command is defined.** Each command is a small object: `{ id, kind, label(lang), keywords, available?(), run() }`. `label` is a function of the language, so one command can be searched in English and in the page's current language, and so the theme and motion commands can say the *right* thing now ("Switch to dark theme" or "Switch to light theme"). Most `run()` functions only click a control that already exists (`#theme-toggle`, `#fact-next`, `[data-gallery-open]`, `[data-role="recruiter"]`), so the palette never duplicates a feature's logic. That is why it stays correct when a feature changes. A command can hide itself with `available()` (the motion command disappears when the visitor's system asks for reduced motion and the control is disabled).
+
+**Searching.** The query is lowercased and stripped of accents and Arabic vowel marks (`normalizeForSearch()`), then split into words. A command matches when every word is found in its label (current language or English) or its keywords. Rank is the position of the match: label matches beat keyword matches, and earlier matches beat later ones; ties keep the list order. If nothing matches, a looser check accepts the query's letters appearing in order in the English label (`gthb` finds *Go to my live GitHub list*; `isSubsequence()`). No match shows an empty state with an example to try.
+
+**Keyboard and accessibility.**
+- It is a native `<dialog>` opened with `showModal()`, so the browser traps focus, closes on **Esc** and returns focus to where the visitor was.
+- The input is an ARIA *combobox* that controls a *listbox*. The highlighted option is announced through `aria-activedescendant`, so focus never leaves the input while arrow keys move through the list. **↑ ↓** move (wrapping), **Home / End** jump, **Enter** runs, clicking runs, and the mouse highlights what it hovers.
+- A `role="status"` line announces how many commands match.
+- A command runs one animation frame after the dialog closes, so focus and scrolling are not fought over. The palette will not open on top of another dialog (gallery or menu).
+- `/` is ignored while the visitor is typing in a field, so it can still be typed. Ctrl + K works on Arabic keyboards too, because the code checks the physical key (`event.code === 'KeyK'`) as well as the character.
+- The header button's accessible name includes its visible shortcut ("Open the command menu ⌘K"), as accessibility checkers require, and it has `aria-keyshortcuts`.
+
+**Language.** Every label has English and Saudi-Arabic text in `js/i18n.js`. `i18n.t(key, values, lang)` takes an optional third argument so the palette can read the English label while the page is in Arabic. The list is redrawn on `languagechange`.
+
+### Reading progress and scroll spy
+
+A 3 px bar fixed to the top of the window shows how far down the page the visitor is. JavaScript only sets one CSS variable, `--progress`, and the bar is `transform: scaleX(var(--progress))`, so it is cheap to animate. It grows from the right edge in Arabic. At the same time an `IntersectionObserver` with a thin band across the middle of the screen (`rootMargin: -45% 0px -50% 0px`) sets `aria-current="true"` on the matching desktop navigation link, which CSS underlines. Screen readers hear "current" as well.
+
+### Share previews and structured data
+
+`index.html` now has a canonical link, Open Graph and Twitter card tags with a 1200 × 630 picture (`assets/images/og-image.jpg`, 62 KB), and a JSON-LD `Person` block (name, job title, GitHub profile, and the tools listed on the page). The picture was drawn from the site's own hero artwork. `robots.txt` and `sitemap.xml` describe the single page. They contain the GitHub Pages address, so change them if the site moves to its own domain.
+
+### Content-Security-Policy
+
+GitHub Pages cannot send custom headers, so the policy is a `<meta http-equiv="Content-Security-Policy">` tag. It tells the browser what the page is allowed to load, so even if a bug let untrusted text become markup, it could not run a script or call a stranger's server.
+
+| Directive | Value | Why |
+| --- | --- | --- |
+| `default-src` | `'none'` | Everything not listed is blocked |
+| `script-src` | `'self'` and one `sha256-…` hash | Only the site's own scripts, plus the single inline script that sets the theme before the page paints (identified by its hash, so no `unsafe-inline`) |
+| `style-src` | `'self'` | Only the site's own stylesheet. The code sets styles through the CSS object model (`element.style.setProperty`), which this allows |
+| `img-src` | `'self' data: https://upload.wikimedia.org` | Local images, and Wikipedia article thumbnails |
+| `font-src` | `'self'` | The locally hosted fonts |
+| `connect-src` | `'self'` and the GitHub and Wikipedia API hosts | The only sites `fetch()` may call. `'self'` is needed so tools such as Lighthouse can read `robots.txt` |
+| `base-uri`, `form-action` | `'none'` | No `<base>` tag tricks and no form can submit anywhere |
+
+Two things to remember when editing. If you change the inline theme script in `index.html`, its hash changes and the browser will block it; recompute it with `openssl dgst -sha256 -binary | openssl base64` over the exact script text and update the tag. And if you add a new API host, add it to `connect-src`. Opening `index.html` by double-clicking (`file://`) was tested and still works with the policy.
+
+### 404 page
+
+`404.html` is served by GitHub Pages for any address that does not exist. It is in English and Arabic, follows the light or dark system setting, and has its styles inline because a missing page can be requested at any folder depth, where relative links would break. A few lines of script point "Back to the portfolio" at the right place: the first folder of the address on a `github.io` project site, or `/` elsewhere.
+
+## Design decisions, challenges and lessons
+
+**Why a command palette.** The brief asks for something that feels "fresh, fun, or uniquely you". A palette is a pattern from developer tools, so it suits a Computer Science portfolio, it makes the site faster to use for keyboard users, and it ties the existing features together instead of adding another section. It also shows the bilingual and accessibility work, because every part had to work in two languages and with a screen reader.
+
+**Resolved**
+
+| Challenge | How it was solved |
+| --- | --- |
+| The security policy blocked Lighthouse from reading `robots.txt`, which cost 8 SEO points | Added `'self'` to `connect-src`, then re-ran Lighthouse (SEO 92 → 100) |
+| An accessibility checker said the header button's name did not match its visible text ("Ctrl K") | Put the shortcut in the accessible name. It failed with parentheses and passed without them, which was found by testing variants with the checker itself |
+| Searching Arabic labels with vowel marks (`حوّل`) and English words in an Arabic page | Normalised both sides, and made the label a function of the language so English can always be searched |
+| The inline theme script (needed to avoid a flash) conflicts with a strict policy | A hash of that exact script is allowed instead of `unsafe-inline` |
+| Opening `index.html` as a file with a strict policy | Tested in headless Chrome: scripts still run |
+| Earlier: slow phone loading (fonts), GitHub's rate limit, third-party data safety, right-to-left layouts | Solved in Assignments 2 and 3; see their sections |
+
+**Unresolved (not implemented)**
+
+- The contact form is still a local demo: it validates and previews, but sends nothing, because sending needs a server or a form service that I have not set up.
+- Firefox could not be started by the automated test tool on my computer, so Firefox has not been tested automatically.
+- I have not tested the final version on a real iPhone or Android phone.
+
+**Planned for future work**
+
+- A real contact form through a small serverless function or form service.
+- A page for each project (a case study of Mizanyti with the problem, decisions and what I learned).
+- The feature test script added to the repository so anyone can run it, and run on every push.
+- A custom domain, and then updating the canonical link, `robots.txt` and `sitemap.xml`.
+- Caching the site for offline use (a service worker).
+
+**Lessons learned**
+
+- Measure first, then change: Lighthouse and an accessibility checker found real problems that looking at the page did not.
+- A security policy is easy to add and easy to get wrong; test it in the real browser, and with the tools that visit the site.
+- Reusing existing controls (clicking the theme button instead of rewriting theme code) kept the new feature small and made it correct by construction.
+- Everything visible needs a second language and a second layout direction; planning for it from the start (the `languagechange` event and `data-i18n`) cost far less than adding it later.
 
 ## What is new in Assignment 3
 
@@ -331,6 +459,13 @@ Connecting a real delivery service is separate work; do not change the form's co
 
 ## Verification
 
+**Assignment 4 checks.** Run by Claude Code on a local server that compresses responses like GitHub Pages.
+
+- **Feature test, 55 checks.** One Playwright script (`desktop` 1280 × 800 and `phone` 375 × 812, touch) covers: page load and title; no horizontal scrolling (also in Arabic); the command palette opening (Ctrl + K on desktop, the menu button on a phone), listing 17 commands, and a command jumping to Contact; the reading-progress bar moving; toolkit search, empty state and reset; saving a visitor name (capitalised) and choosing a path; the GitHub list loading and sorting (or a friendly error); the Wikipedia article loading (or a friendly error); the contact form's errors, typo suggestion, fix and confirmation; the gallery opening, going to 2 / 7 and closing on Escape; theme and Arabic right-to-left; theme and name remembered after reload; no page errors or console errors; and the 404 page. Result: **55 of 55 passed in Google Chrome 157 and 55 of 55 in WebKit 27.2** (Safari's engine). Firefox could not be launched by the tool on this computer, so it was not tested.
+- **Lighthouse 12.6, mobile and desktop:** performance 100, accessibility 100, best practices 100, SEO 100 on both (mobile: largest contentful paint 0.9 s, layout shift 0.004, blocking time 0 ms, 213 KB transferred; desktop: 0.3 s). Repeated runs gave the same scores.
+- **Palette, scripted checks in the Claude desktop app's built-in browser:** every command ran (including theme, language, motion, gallery, visitor paths); typing `gthb` found GitHub; Arabic labels were found by typing the Arabic word without vowel marks and by typing English words; the palette refused to open over the gallery; `/` opened it and did nothing while typing in a field.
+- **Security policy:** no violations were reported while using every feature (GitHub list, Wikipedia article, theme, palette, form); a `file://` copy of the page still started its scripts.
+
 **Assignment 3 checks.** Run by Claude Code with scripts in the Claude desktop app's built-in browser (Chromium), served locally, in English and Arabic, light and dark mode, at 1280 px and 375 px.
 
 - Store: values survive a reload; a hand-edited invalid value falls back to its default; "Forget everything about me" clears name, visitor type, filter, sort and history, and the confirmation disappears after the next choice.
@@ -359,6 +494,9 @@ Browser smoke checks for Assignment 1 covered 320, 375, 390, 700, 768, 1024, 144
 
 ## Known limits
 
+- The command palette's search is simple on purpose: substring words plus an in-order letter match, with no typo correction.
+- The Content-Security-Policy is a `<meta>` tag, so it cannot set `frame-ancestors` (clickjacking protection) or report violations; those need real HTTP headers.
+- The `sitemap.xml`, `robots.txt`, canonical and share tags contain the GitHub Pages address; a new domain needs them updated.
 - The GitHub list depends on GitHub's public API, which allows 60 requests per hour per network without signing in. The cache and the saved-copy fallback make this rare, and the page explains it when it happens.
 - Repository groups come from simple name rules. A future repository with an unusual name may need a `coursework` topic on GitHub to be grouped correctly.
 - The visit timer counts seconds with `setInterval`, so it can drift by a second or two over a long visit. That is fine for a friendly display.
