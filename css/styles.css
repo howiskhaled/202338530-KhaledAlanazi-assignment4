@@ -80,7 +80,7 @@ button:disabled { cursor: default; }
 
 /* The transparent header adapts to the color of the section underneath. */
 /* Reading progress: scaled from the start edge, so it also fills from the right in Arabic. */
-.scroll-progress { position: fixed; inset: 0 0 auto; z-index: 30; height: 3px; background: var(--accent); transform: scaleX(var(--progress, 0)); transform-origin: left; pointer-events: none; }
+.scroll-progress { position: fixed; inset: 0 0 auto; z-index: 30; height: 4px; background: #efc47d; transform: scaleX(var(--progress, 0)); transform-origin: left; pointer-events: none; }
 html[dir="rtl"] .scroll-progress { transform-origin: right; }
 .site-header { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 28px var(--gutter); color: #fff; pointer-events: none; transition: color .4s; }
 .site-header.is-on-paper { color: var(--text); }

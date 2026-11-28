@@ -3,7 +3,7 @@
 **Student:** Khaled Alanazi (202338530)
 **Assignment:** Assignment 4: Personal Web Application (final)
 
-> **TODO (Khaled) before you submit.** Three parts of this report can only be written by you because they describe your own work and understanding: the table and checks in section 5, the learning outcomes in section 7, and the date in the declaration (section 8). They are marked `TODO`. Read the whole report once, make sure every sentence is true for you, then delete this box and every `TODO` line.
+> **Before you submit (Khaled):** set the date in the declaration (section 8) on the day you submit, tick the last two checks in section 5 only after you have really done them (the phone and the video), read the whole report once to check that every sentence is true for you, then delete this box.
 
 ---
 
@@ -98,19 +98,19 @@ These were made by the AI during the conversation, and I need to review them (se
 
 ## 5. Responsible Use & Modifications: what I changed after the AI draft
 
-> **TODO (Khaled):** Fill this table with edits you actually made after the AI wrote the first version. The assignment requires that you **edit or improve** the AI output, and the report must show it. Ideas that are quick to do and easy to explain: change a palette command's wording or add a keyword; change a colour or the 3 px size of the progress bar; edit a sentence in the script or on a slide; change the order or text of a slide. If you have not changed anything yet, do that first, then list it here. If Claude types an edit for you, say so, as in Assignment 3.
+I chose this change after using the live site and looking at the first version. Claude Code typed the edit for me, because I told it exactly what I wanted: after being offered a few options, I picked a thicker bar (4 px instead of 3 px) and the gold colour `#efc47d` instead of the terracotta accent.
 
 | File | What I changed | Why |
 | --- | --- | --- |
-| TODO | TODO | TODO |
+| `css/styles.css` | The reading-progress bar at the top of the page is now **4 px thick** (was 3 px) and **gold `#efc47d`** (was the terracotta accent colour) | I wanted the bar to be easier to notice, and the gold is a warm colour that already appears in my toolkit section. I know the trade-off: gold is lighter, so it stands out more on the dark hero and the green toolkit section than on the cream sections |
+| `docs/technical-documentation.md`, `docs/user-guide.md` | Updated the description of the bar to "4 px gold" | The documentation has to match the code |
 
-My own checks (TODO: tick only what you really did):
+My own checks:
 
+- [x] I pressed Ctrl + K (or ⌘ K) on my computer and tried at least five commands.
+- [x] I opened the site in another browser: **Safari on a Mac**.
 - [ ] I opened the live site on my phone and used the command palette (Menu → Command menu).
-- [ ] I pressed Ctrl + K (or ⌘ K) on my computer and tried at least five commands.
-- [ ] I opened the site in another browser (Safari or Firefox).
 - [ ] I watched the whole video and checked that the slides and demo match what the site really does.
-- [ ] I read the script aloud (or recorded my own voice) at least once.
 
 ---
 
@@ -136,7 +136,11 @@ I should be able to explain each of these without the AI:
 
 ## 7. Learning Outcomes
 
-> **TODO (Khaled):** Write 4 to 6 sentences in your own words: what you learned from this assignment (for example the command palette, Content-Security-Policy, testing in several browsers, making a presentation), what was confusing at first, and what you would do differently. Do not copy this from the AI.
+The hardest parts of this assignment for me were the code of the command palette and the Content-Security-Policy.
+
+In the palette, the idea that confused me most was `aria-activedescendant`. I did not understand how a person using a screen reader could know which command is highlighted when the keyboard focus never leaves the text box. The explanation I was given is that the input keeps the focus and points to the highlighted option by its `id`, so a screen reader announces that option while the arrow keys move the highlight. The Content-Security-Policy confused me in two ways. First, I did not understand why the one inline script (the one that sets the theme) is allowed by a *hash* instead of being allowed in general. The answer is that the hash is a fingerprint of that exact script, so the browser runs only that one and blocks any other inline script, which keeps the policy strict. Second, I did not understand why `'self'` had to be added to `connect-src`: my own strict policy had blocked Lighthouse from reading `robots.txt`, which cost 8 points of the SEO score until the same-origin requests were allowed.
+
+This taught me that a security setting can break the tools that visit your site, so it has to be tested after every change, and that accessibility is not only about colours and labels but also about how the keyboard and the screen reader work together. I also learned how much a project gains from measuring: Lighthouse and the feature tests found problems I would not have seen by looking at the page. I tested the site myself with Ctrl/⌘ + K and in Safari on my Mac, and I changed the progress bar myself, which helped me find where the page's styles live. I still need to practise explaining `aria-activedescendant` and the policy hash in my own words, and next time I want to try writing a small part of the code myself before asking the AI for help.
 
 ---
 

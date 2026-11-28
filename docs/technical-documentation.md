@@ -134,7 +134,7 @@ Press **Ctrl + K** (⌘ K on a Mac) or **/** anywhere on the page, or use the se
 
 ### Reading progress and scroll spy
 
-A 3 px bar fixed to the top of the window shows how far down the page the visitor is. JavaScript only sets one CSS variable, `--progress`, and the bar is `transform: scaleX(var(--progress))`, so it is cheap to animate. It grows from the right edge in Arabic. At the same time an `IntersectionObserver` with a thin band across the middle of the screen (`rootMargin: -45% 0px -50% 0px`) sets `aria-current="true"` on the matching desktop navigation link, which CSS underlines. Screen readers hear "current" as well.
+A 4 px gold (`#efc47d`) bar fixed to the top of the window shows how far down the page the visitor is. JavaScript only sets one CSS variable, `--progress`, and the bar is `transform: scaleX(var(--progress))`, so it is cheap to animate. It grows from the right edge in Arabic. At the same time an `IntersectionObserver` with a thin band across the middle of the screen (`rootMargin: -45% 0px -50% 0px`) sets `aria-current="true"` on the matching desktop navigation link, which CSS underlines. Screen readers hear "current" as well.
 
 ### Share previews and structured data
 
