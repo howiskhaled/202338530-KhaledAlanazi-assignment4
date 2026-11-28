@@ -213,7 +213,11 @@ function initCommandPalette() {
   });
 
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  document.getElementById('palette-shortcut').textContent = isMac ? '⌘K' : 'Ctrl K';
+  const shortcut = isMac ? '⌘K' : 'Ctrl K';
+  document.getElementById('palette-shortcut').textContent = shortcut;
+  // The accessible name must contain the visible shortcut text, so it is set here and after each language change.
+  const nameTrigger = () => trigger.setAttribute('aria-label', `${i18n.t('palette.open')} ${shortcut}`);
+  nameTrigger();
   trigger.hidden = false;
   mobileTrigger.hidden = false;
   trigger.addEventListener('click', open);
@@ -223,7 +227,10 @@ function initCommandPalette() {
     open();
   });
   // Labels change with the language and with the theme and motion state, so redraw if it is open.
-  document.addEventListener('languagechange', () => { if (dialog.open) render(); });
+  document.addEventListener('languagechange', () => {
+    nameTrigger();
+    if (dialog.open) render();
+  });
 }
 
 initCommandPalette();
