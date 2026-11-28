@@ -109,7 +109,7 @@ Open the browser's developer tools, then:
 
 ## Quality results
 
-Lighthouse 12.6 in headless Chrome against a local server that compresses responses like GitHub Pages. Scores were the same in repeated runs.
+Lighthouse 12.6 in headless Chrome against a local server that compresses responses like GitHub Pages. Scores were the same in repeated runs, and the deployed site gave the same 100s.
 
 | | Performance | Accessibility | Best practices | SEO | Largest Contentful Paint | Page weight |
 | --- | --- | --- | --- | --- | --- | --- |
