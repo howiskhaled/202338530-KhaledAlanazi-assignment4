@@ -3,8 +3,6 @@
 **Student:** Khaled Alanazi (202338530)
 **Assignment:** Assignment 4: Personal Web Application (final)
 
-> **Before you submit (Khaled):** set the date in the declaration (section 8) on the day you submit, tick the last two checks in section 5 only after you have really done them (the phone and the video), read the whole report once to check that every sentence is true for you, then delete this box.
-
 ---
 
 ## 1. Usage Log
@@ -110,8 +108,8 @@ My own checks:
 
 - [x] I pressed Ctrl + K (or ⌘ K) on my computer and tried at least five commands.
 - [x] I opened the site in another browser: **Safari on a Mac**.
-- [ ] I opened the live site on my phone and used the command palette (Menu → Command menu).
-- [ ] I watched the whole video and checked that the slides and demo match what the site really does.
+- I have **not** tested the site on a real phone yet. This is listed as a gap in the technical documentation, and only the phone-sized browser tests were run.
+- [x] I watched the whole final video and checked that the sound and the screen match what the site really does.
 
 ---
 
@@ -153,4 +151,4 @@ AI evidence: the full, unedited conversation(s) and the first versions of the AI
 
 **Name:** Khaled Alanazi
 **ID:** 202338530
-**Date:** TODO (the day you submit)
+**Date:** 2026-11-28
