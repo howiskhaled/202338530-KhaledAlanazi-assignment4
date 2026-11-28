@@ -16,9 +16,9 @@ One row per AI conversation (`C01`, `C02`, ...) or AI-generated artifact (`A01`,
 | C01 | Claude Code (Claude Sonnet 5.5) | 2026-11-28 | I gave it the Assignment 4 brief and my Assignment 3 repository and asked it to complete the assignment. It chose and built the command palette, the reading-progress bar and section highlight, the share metadata and structured data, the Content-Security-Policy, the 404 page, `robots.txt` and `sitemap.xml`; wrote the English and Arabic text for them; ran Lighthouse and an accessibility checker; wrote and ran a cross-browser feature test; and drafted the README, technical documentation, user guide, this report and the presentation. | `index.html`, `css/styles.css`, `js/i18n.js`, `js/script.js`, `js/palette.js`, `404.html`, `robots.txt`, `sitemap.xml`, `README.md`, `docs/technical-documentation.md`, `docs/user-guide.md`, `docs/ai-usage-report.md`, `presentation/script.md` | While testing, Claude found and fixed its own problems: the first palette demo query ("git") ran *Open my GitHub profile* instead of the section, so the query and the narration were changed; the `/` shortcut threw an error when the event target was not an element; the security policy blocked Lighthouse from reading `robots.txt` (SEO 92 → 100); the header button's accessible name did not match its visible shortcut (fixed after testing variants with the checker); a palette focus ring was doubled; and the recorded offline demo missed the button until the scene scrolled it into view. It verified the work with Lighthouse (100 in all four categories on mobile and desktop), a 55-check feature test (55 of 55 in Chrome 157 and in WebKit 27.2, at 1280 px and 375 px), checks in the Claude desktop app's browser, and a `file://` start-up test. Full list in `docs/technical-documentation.md` (*Verification*). My own edits and checks are in section 5. |
 | A01 | Claude Code (Claude Sonnet 5.5) | 2026-11-28 | The 1200 × 630 share picture: Claude wrote a small HTML card from my existing hero artwork and headline font, and rendered it to an image with headless Chrome. | `assets/images/og-image.jpg` | Viewed the picture and moved the headline up so it did not touch the small text. It uses only my own artwork and wording. |
 | A02 | Claude Code (Claude Sonnet 5.5) | 2026-11-28 | The slides: a 10-slide HTML page using the site's colours and fonts, with real screenshots of the site, exported to PDF by headless Chrome. | `presentation/slides.pdf` | Viewed each slide, fixed an overflowing diagram and cropped screenshots so the palette is readable. Every number on the slides comes from the results in `docs/technical-documentation.md`. |
-| A03 | Claude Code (Claude Sonnet 5.5) | 2026-11-28 | The demo video: a scripted browser session recorded the live demonstration (with an on-screen pointer and captions), a **synthetic voice-over** (the macOS text-to-speech voice "Samantha") read the script, and `ffmpeg` joined slides and demo into one MP4. | `presentation/demo-video.mp4` | Checked sync by viewing frames; found and re-recorded two scenes (wrong palette query, offline step out of view); slowed the voice and added a gallery scene so the length is 5:20. **The voice is not mine.** |
-| A04 | Claude Code (Claude Sonnet 5.5) | 2026-11-28 | The speaker script, generated from the same text the voice read, with a timeline. | `presentation/script.md` | Checked against the video's real clip lengths. |
-| A05 | Claude Code (Claude Sonnet 5.5) | 2026-11-28 | Test and recording tools (a Playwright feature test, the demo recorder, Lighthouse runs, a static server). They are development tools and are **not** in the repository. | none in the repository | Copied into the AI Evidence ZIP (`artifacts/`) so the numbers in the documentation can be checked. |
+| A03 | Claude Code (Claude Sonnet 5.5) | 2026-11-28 | The demo video: a scripted browser session recorded the live demonstration (with an on-screen pointer and captions), and `ffmpeg` joined the slides and the demo into one MP4. **The voice-over is my own voice**, recorded by me. The AI only processed it: noise reduction and loudness, finding the start of each section with a speech-recognition model (faster-whisper, running on my computer, used only to find timings), cutting it into sections, and re-timing the slides and the screen recording to fit my pace. | `presentation/demo-video.mp4` | Checked sync by viewing frames; found and re-recorded two scenes (wrong palette query, offline step out of view); re-recorded the whole demo after I recorded my voice so each step lasts as long as my narration. The final video is 6:35. |
+| A04 | Claude Code (Claude Sonnet 5.5) | 2026-11-28 | The speaker script (and a plain version to read aloud), with a timeline made from the real clip lengths. | `presentation/script.md`, `presentation/read-aloud-script.md` | I read the plain version aloud, changing some words (for example my own introduction). The timeline is recalculated from the final video. |
+| A05 | Claude Code (Claude Sonnet 5.5) | 2026-11-28 | Test and recording tools (a Playwright feature test, the demo recorder, Lighthouse runs, a static server, and the speech-recognition and audio-cutting scripts). They are development tools and are **not** in the repository. | none in the repository | Copied into the AI Evidence ZIP (`artifacts/`) so the numbers in the documentation can be checked. |
 
 The full conversation and the first versions of each file go in the AI Evidence ZIP (see section 8).
 
@@ -29,8 +29,8 @@ I did not use any other AI tool for this assignment.
 | Part | AI use |
 | --- | --- |
 | Slides | Designed and written by Claude Code (A02) |
-| Script | Written by Claude Code (A04) |
-| Voice-over | **Synthetic voice** (macOS "Samantha"), reading the script. Not my voice |
+| Script | Written by Claude Code (A04); I read it aloud with small wording changes |
+| Voice-over | **My own voice**, recorded by me. AI only cleaned the audio, found section timings with a speech-recognition model that ran on my computer, and cut it into sections. It did not write or change my words |
 | Demo recording | A browser-automation script drove the pointer and typing; Claude wrote the script (A03, A05) |
 | Video editing | `ffmpeg` commands written and run by Claude Code (A03) |
 
@@ -50,7 +50,7 @@ Lighthouse, axe-core, Playwright and `ffmpeg` are ordinary software tools that C
 2. **Innovation: the command palette.** A keyboard-first launcher built on a native dialog. Claude chose it because it ties the existing features together (its commands click controls that already exist), suits a Computer Science portfolio, and shows the bilingual and accessibility work.
 3. **Professional touches.** A reading-progress bar and a section highlight in the menu; Open Graph and Twitter share tags with a picture; structured data; a Content-Security-Policy; a friendly bilingual 404 page; `robots.txt` and `sitemap.xml`.
 4. **Measuring and testing.** Lighthouse on mobile and desktop; an accessibility checker used to try variants of the button label; a 55-check feature test in Chrome and WebKit at desktop and phone size; a `file://` start-up check.
-5. **Presentation.** The slides, the script, the recorded demo and the synthetic voice-over (see the table above).
+5. **Presentation.** The slides, the script, the recorded demo, and the editing that matched everything to my recorded voice (see the table above).
 6. **Documentation.** The README, the technical documentation (architecture, the palette, the security policy, challenges resolved / unresolved / planned, verification), the user guide and this report.
 
 ### Decisions made while building
@@ -61,7 +61,7 @@ These were made by the AI during the conversation, and I need to review them (se
 - **A `<meta>` Content-Security-Policy**, because GitHub Pages cannot send headers; the single inline theme script is allowed by its hash, not by `unsafe-inline`.
 - **Classic scripts, no build step, no dependencies**, to keep the project readable and double-clickable, as in earlier assignments.
 - **Test tools stay out of the repository**, so the project still has no dependencies.
-- **A synthetic voice for the video**, declared as such, with a script so I can record my own.
+- **A first version of the video with a synthetic voice**, replaced by my own recording once I had made it; the final video uses only my voice.
 - **Small branches** (`feature/command-palette`, `feature/polish-and-seo`, `fix/csp-and-a11y`, `fix/palette-polish`, `docs/assignment-4`, `presentation/slides-and-video`) merged into `main`, with an `Assisted-by:` line in each AI-assisted commit.
 
 ---
@@ -79,7 +79,7 @@ These were made by the AI during the conversation, and I need to review them (se
 ### Challenges and limitations
 
 - **I did not write most of this code or the presentation myself.** The most important work for me is understanding it (section 6) and presenting it in my own voice.
-- **The video voice is synthetic.** It is clear but not natural, and it is not me. For the best result I should record my own voice using `presentation/script.md`.
+- **The presentation is mostly AI-made.** The slides, the script and the editing came from Claude Code. What is mine is the voice, my wording changes, and the explanations I give. I need to be able to present and answer questions about it without the script.
 - **Testing was limited.** Chrome and WebKit were tested by script on a computer. Firefox could not be started by the test tool on my machine, and no real iPhone or Android phone was used.
 - **A strict policy has side effects.** The first version of the Content-Security-Policy blocked Lighthouse itself; it needs care whenever a new host or inline script is added.
 - **The AI cannot know things only I know.** My motivation, my plans and my feelings about the project are mine to state, which is why the presentation uses only facts already on my site and in my repository.
@@ -103,6 +103,7 @@ I chose this change after using the live site and looking at the first version. 
 | File | What I changed | Why |
 | --- | --- | --- |
 | `css/styles.css` | The reading-progress bar at the top of the page is now **4 px thick** (was 3 px) and **gold `#efc47d`** (was the terracotta accent colour) | I wanted the bar to be easier to notice, and the gold is a warm colour that already appears in my toolkit section. I know the trade-off: gold is lighter, so it stands out more on the dark hero and the green toolkit section than on the cream sections |
+| `presentation/demo-video.mp4` | I recorded my own voice-over in one take (about 6 minutes), reading `presentation/read-aloud-script.md` and changing some words, including my introduction | I wanted the presentation to be in my own voice instead of a synthetic one. The AI then cleaned the audio, and matched the slides and the demo to my timing |
 | `docs/technical-documentation.md`, `docs/user-guide.md` | Updated the description of the bar to "4 px gold" | The documentation has to match the code |
 
 My own checks:

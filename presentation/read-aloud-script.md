@@ -77,7 +77,3 @@ Lessons learned. Measure first, then change. Test security rules in a real brows
 
 **19 · Slide 10 (outcome) · max 19 s**
 To conclude, the portfolio is live, bilingual, accessible and fast, with no frameworks and no trackers. The repository includes a user guide, technical documentation and my AI usage report. Next, I want to add a real contact form and a case study for Mizanyti. Thank you for watching.
-
----
-
-*Fix before you record:* in part 16 I removed "this synthetic voice", because the voice will be yours. If you also want to say that you used AI for the slides and the editing, keep "including these slides and this script". Tell me, and I will update the AI report so it matches.
