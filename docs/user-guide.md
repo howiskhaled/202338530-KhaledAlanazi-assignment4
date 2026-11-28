@@ -6,7 +6,7 @@ A short guide to everything you can do on this site. You do not need an account,
 
 | Do this | To get this |
 | --- | --- |
-| Scroll | Read down the page. A thin bar at the very top fills as you go, and the current section is underlined in the top menu |
+| Scroll | Read down the page. A thin gold bar at the very top fills as you go, and the current section is underlined in the top menu |
 | Press the links at the top (**Work**, **About**, **Contact**) | Jump to a section. On a phone, press **Menu** instead |
 | Press **العربية** / **EN** | Switch the whole site between English and Arabic. The layout flips to right-to-left |
 | Press the half-moon button | Switch between light and dark |
