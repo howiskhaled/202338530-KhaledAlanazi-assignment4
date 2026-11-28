@@ -128,6 +128,17 @@ function initHeader() {
   update();
 }
 
+// Scrolls to a section, moves keyboard focus there and updates the address bar.
+// Shared by the mobile menu and the command palette (js/palette.js).
+function goToSection(selector) {
+  const target = document.querySelector(selector);
+  if (!target) return;
+  target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth' });
+  history.replaceState(null, '', selector);
+}
+
 function initMobileMenu() {
   const dialog = document.getElementById('mobile-menu');
   const trigger = document.getElementById('menu-toggle');
@@ -146,14 +157,10 @@ function initMobileMenu() {
   dialog.querySelectorAll('nav a').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
       dialog.close();
       syncScrollLock();
-      // Move keyboard focus to the destination, not back to the menu toggle.
-      target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth' });
-      history.replaceState(null, '', link.getAttribute('href'));
+      // Focus moves to the destination, not back to the menu toggle.
+      goToSection(link.getAttribute('href'));
     });
   });
   window.matchMedia('(min-width: 701px)').addEventListener('change', (event) => {
