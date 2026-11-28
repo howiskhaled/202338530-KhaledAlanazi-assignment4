@@ -79,6 +79,9 @@ button:disabled { cursor: default; }
 .pill:hover { border-color: var(--accent-hover); color: var(--accent-hover); letter-spacing: .02em; }
 
 /* The transparent header adapts to the color of the section underneath. */
+/* Reading progress: scaled from the start edge, so it also fills from the right in Arabic. */
+.scroll-progress { position: fixed; inset: 0 0 auto; z-index: 30; height: 3px; background: var(--accent); transform: scaleX(var(--progress, 0)); transform-origin: left; pointer-events: none; }
+html[dir="rtl"] .scroll-progress { transform-origin: right; }
 .site-header { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 28px var(--gutter); color: #fff; pointer-events: none; transition: color .4s; }
 .site-header.is-on-paper { color: var(--text); }
 .site-header a, .site-header button { pointer-events: auto; }
@@ -91,6 +94,7 @@ button:disabled { cursor: default; }
 .desktop-nav { gap: 30px; }
 .desktop-nav a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-size: 12px; transition: opacity .4s; }
 .desktop-nav a:hover { opacity: .55; }
+.desktop-nav a[aria-current="true"] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; }
 .desktop-nav .nav-count, .desktop-nav span[aria-hidden] { font-size: 9px; align-self: flex-start; padding-top: 8px; }
 .language-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 56px; min-height: 44px; padding: 6px 8px; border: 0; font-family: 'Inter', sans-serif; font-size: 12px; }
 .language-toggle[lang="ar"] { font-family: 'Tajawal', sans-serif; font-size: 16px; }

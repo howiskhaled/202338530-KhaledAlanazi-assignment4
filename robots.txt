@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://howiskhaled.github.io/202338530-KhaledAlanazi-assignment4/sitemap.xml
